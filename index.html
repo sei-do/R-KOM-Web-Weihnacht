@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030814" />
+  <title>R-KOM Weihnachten 2026 — Glasfaser in Lichtgeschwindigkeit für Regensburg &amp; Ostbayern</title>
+  <meta name="description" content="Frohe Weihnachten von R-KOM! Entdecken Sie Highspeed-Glasfaser bis 2.000 Mbit/s für Regensburg & Ostbayern inkl. FRITZ!Box für 0 € Miete im festlichen Winter-Erlebnis." />
+
+  <!-- Inline Festive Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230066B3'/%3E%3Cstop offset='1' stop-color='%23041126'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 10v44M13 21l38 22M51 21L13 43' stroke='%2338BDF8' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23F7B955'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Architectural Tech Display + Editorial Winter Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Atmospheric Fiber Aurora Backdrop (R-KOM Blue + Gold + Pine + Festive Crimson) -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-ribbon aurora-ribbon--blue"></div>
+    <div class="aurora-ribbon aurora-ribbon--gold"></div>
+    <div class="aurora-ribbon aurora-ribbon--pine"></div>
+    <div class="aurora-ribbon aurora-ribbon--crimson"></div>
+  </div>
+
+  <!-- Golden Christmas Tree Bokeh Layer -->
+  <div id="christmas-bokeh" class="christmas-bokeh" aria-hidden="true"></div>
+
+  <!-- Dual-Layer Real-Time Snow Physics & Accumulation Canvases -->
+  <canvas id="snow-bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="snow-fg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Crystalline Window Frost Frame (activates in Schneesturm mode) -->
+  <div id="frost-frame" class="frost-frame" aria-hidden="true"></div>
+
+  <!-- Fiber-Optic Santa Sleigh Sky Animation -->
+  <div class="sleigh-layer" aria-hidden="true">
+    <div id="santa-sleigh" class="sleigh-runner">
+      <span class="sleigh-trail"></span>
+      <svg viewBox="0 0 280 76" fill="none" xmlns="http://www.w3.org/2000/svg" width="280" height="76">
+        <!-- Reins glowing like optical fibers -->
+        <path d="M98 46 Q142 36, 178 38 Q210 39, 240 33" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <path d="M98 48 Q150 44, 198 40 Q222 38, 250 35" stroke="#F7B955" stroke-width="1.2"/>
+        <!-- Sleigh Body & Runners -->
+        <path d="M24 58 C42 64, 86 64, 108 55 C114 52, 118 46, 115 43" stroke="#FFE8B3" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 59 L40 48 M84 59 L86 48" stroke="#F7B955" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M30 46 C34 32, 46 28, 56 32 L92 38 C100 39, 106 34, 110 29 C108 42, 101 51, 88 52 L42 52 C34 52, 29 49, 30 46 Z" fill="url(#sleighGrad)" stroke="#FFE8B3" stroke-width="1.4"/>
+        <!-- Santa & Gift Sack Silhouette -->
+        <circle cx="52" cy="30" r="8" fill="#EF4444" opacity="0.9"/>
+        <circle cx="67" cy="24" r="5.5" fill="#FFE8B3"/>
+        <path d="M62 21 C64 14, 72 13, 76 18 L66 21 Z" fill="#E11D48"/>
+        <circle cx="77" cy="18" r="2" fill="#FFFFFF"/>
+        <path d="M60 36 C60 29, 73 29, 75 37 L60 36 Z" fill="#C81E3A"/>
+        <!-- Reindeer 1 (Back) -->
+        <g transform="translate(158, 26)" fill="#F7B955">
+          <ellipse cx="18" cy="16" rx="11" ry="5.5"/>
+          <path d="M25 13 L31 6 L37 7 L34 11 L28 16 Z"/>
+          <path d="M31 6 L30 0 M30 3 L27 1 M32 5 L35 1" stroke="#FFE8B3" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M10 20 L4 29 M14 21 L12 31 M24 20 L30 29 M27 19 L34 25" stroke="#F7B955" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Reindeer 2 (Rudolph Lead with Glowing Red-Gold Nose) -->
+        <g transform="translate(212, 20)" fill="#FFE8B3">
+          <ellipse cx="18" cy="16" rx="11.5" ry="5.5"/>
+          <path d="M25 13 L32 5 L39 7 L35 11 L28 16 Z"/>
+          <path d="M32 5 L31 -1 M31 2 L28 0 M33 4 L36 0" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M10 20 L3 29 M14 21 L12 31 M24 20 L31 29 M27 19 L35 25" stroke="#FFE8B3" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="40" cy="7.5" r="2.8" fill="#FF3B5C"/>
+        </g>
+        <!-- Fiber Star Sparkles -->
+        <circle cx="14" cy="48" r="2" fill="#38BDF8"/>
+        <circle cx="6" cy="54" r="1.4" fill="#F7B955"/>
+        <circle cx="22" cy="40" r="1.6" fill="#FFFFFF"/>
+        <defs>
+          <linearGradient id="sleighGrad" x1="30" y1="30" x2="110" y2="52">
+            <stop offset="0%" stop-color="#C81E3A"/>
+            <stop offset="55%" stop-color="#EF7D00"/>
+            <stop offset="100%" stop-color="#F7B955"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Subtle Festive Fiber-Optic Fairy Lights Along Top Viewport Edge -->
+  <div id="fiber-lights-bar" class="fiber-lights-bar" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" role="banner">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="R-KOM Startseite">
+        <div class="brand__mark">
+          <!-- Festive Minimalist Santa Hat perched on the R-KOM Logo Mark -->
+          <svg class="brand__hat" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+            <path d="M5 17 C8 5, 19 2, 29 9 C24 10, 21 13, 21 17 Z" fill="url(#hatRedGrad)" stroke="rgba(255,232,179,0.55)" stroke-width="0.9"/>
+            <rect x="3" y="15.5" width="20" height="4.4" rx="2.2" fill="#F8FAFC"/>
+            <circle cx="30.5" cy="9.8" r="3.2" fill="#FFFFFF"/>
+            <defs>
+              <linearGradient id="hatRedGrad" x1="5" y1="4" x2="28" y2="17">
+                <stop offset="0%" stop-color="#E11D48"/>
+                <stop offset="100%" stop-color="#9F1239"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <!-- Custom R-KOM Fiber Emblem -->
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M5 22V6h8.2c3.5 0 5.8 1.9 5.8 5 0 2.3-1.3 4-3.5 4.7L20.5 22h-4.3l-4.4-5.7H9V22H5zm4-9.1h3.9c1.4 0 2.2-.7 2.2-1.9s-.8-1.9-2.2-1.9H9v3.8z" fill="#FFFFFF"/>
+            <circle cx="22" cy="8" r="2.4" fill="#38BDF8"/>
+            <path d="M18 11.5c1.8-.4 3.2-1.6 3.8-3.3" stroke="#F7B955" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <!-- Festive Christmas Star Accent -->
+          <svg class="brand__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4z"/>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <span class="brand__name">R-KOM<span>.</span></span>
+          <span class="brand__sub">Glasfaser Ostbayern · Winter</span>
+        </div>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-links">
+          <li><a href="#tarife">Tarife</a></li>
+          <li><a href="#advent">Adventskalender</a></li>
+          <li><a href="#erlebniswelt">Erlebniswelt</a></li>
+          <li><a href="#grusskarte">Grußkarte</a></li>
+          <li><a href="#netz">Ostbayern-Netz</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+499416985545" class="nav-phone" title="Persönliche Beratung aus Regensburg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0941 6985-545
+        </a>
+        <button type="button" class="btn btn--primary btn--sm" onclick="window.openRkomModal('Glasfaser 300')">
+          Jetzt sichern
+        </button>
+        <button type="button" id="mobile-menu-btn" class="nav-mobile-btn" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Frosted Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel">
+      <div>
+        <div class="mobile-drawer__head">
+          <span class="brand__name" style="font-size: 1.2rem;">R-KOM<span>.</span> <small style="font-size:0.7rem;color:var(--rkom-gold);font-weight:600;letter-spacing:0.1em;">WEIHNACHT</small></span>
+          <button type="button" id="mobile-drawer-close" class="modal-close" style="position:static;" aria-label="Menü schließen">&times;</button>
+        </div>
+        <ul class="mobile-drawer__links">
+          <li><a href="#tarife">Weihnachts-Tarife <span>→</span></a></li>
+          <li><a href="#advent">Adventskalender (24 Türchen) <span>🎁</span></a></li>
+          <li><a href="#erlebniswelt">Winter-Erlebniswelt <span>❄</span></a></li>
+          <li><a href="#haertetest">Heiligabend-Speed-Check <span>⚡</span></a></li>
+          <li><a href="#grusskarte">Grußkarte gestalten <span>✉</span></a></li>
+          <li><a href="#netz">Ostbayern-Glasfasernetz <span>✦</span></a></li>
+          <li><a href="#kontakt">Kundencenter Regensburg <span>📍</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer__footer">
+        <a href="tel:+499416985545" class="btn btn--glass" style="width:100%;">📞 0941 6985-545 anrufen</a>
+        <button type="button" class="btn btn--primary" style="width:100%;" id="mobile-drawer-cta">Weihnachts-Tarif sichern</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ====================================================================
+         HERO SECTION — Snow falls & accumulates directly on every letter + hero photo!
+         ==================================================================== -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/images/regensburg-winter-hero.jpg" alt="" class="hero__bg-image" />
+        <div class="hero__bg-scrim"></div>
+      </div>
+
+      <div class="container hero__content">
+        <div class="hero__eyebrow">
+          <span class="hero__eyebrow-dot"></span>
+          <span>Initiative Zukunft – Glasfaser Ostbayern · Weihnachts-Special 2026</span>
+        </div>
+
+        <h1 class="hero__title" data-snow-text data-snow-hero>
+          <span class="hero__title-festive">Weihnachten</span> in<br />
+          <span class="hero__title-accent">Lichtgeschwindigkeit.</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Wenn es über Regensburg und Ostbayern leise schneit, liefert echte
+          <strong>R-KOM Glasfaser bis 2.000 Mbit/s</strong> kristallklare Verbindungen
+          für jedes Zuhause – inklusive <strong>WLAN-FRITZ!Box für 0 € Miete</strong> und
+          persönlichem Service direkt vor Ihrer Haustür.
+        </p>
+
+        <!-- Live Christmas Eve Countdown -->
+        <div class="christmas-countdown" aria-label="Countdown bis Heiligabend">
+          <span class="countdown-label">🎄 Bis Heiligabend in Ostbayern:</span>
+          <div class="countdown-units">
+            <div class="countdown-box"><span id="cd-days" class="countdown-box__num">16</span><span class="countdown-box__unit">Tage</span></div>
+            <div class="countdown-box"><span id="cd-hours" class="countdown-box__num">00</span><span class="countdown-box__unit">Std</span></div>
+            <div class="countdown-box"><span id="cd-mins" class="countdown-box__num">00</span><span class="countdown-box__unit">Min</span></div>
+            <div class="countdown-box"><span id="cd-secs" class="countdown-box__num">00</span><span class="countdown-box__unit">Sek</span></div>
+          </div>
+        </div>
+
+        <!-- Starlink-inspired Availability Bar (catches falling snow along its top!) -->
+        <div class="availability-bar" data-snow-surface data-snow-hero data-snow-max="15">
+          <form id="availability-form" class="availability-form" autocomplete="off">
+            <div class="availability-input-wrap">
+              <span class="availability-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <input
+                id="availability-input"
+                type="text"
+                class="availability-input"
+                placeholder="Ihre Adresse in Regensburg oder Ostbayern (z. B. Maximilianstraße 12, Regensburg)"
+                aria-label="Adresse für Glasfaser-Verfügbarkeitscheck"
+              />
+            </div>
+            <button type="submit" class="btn btn--primary">
+              Verfügbarkeit prüfen
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <div class="availability-chips">
+            <span>Schnelltest:</span>
+            <button type="button" class="addr-chip" data-addr="Kastenmaierstraße 1, 93055 Regensburg">Regensburg Ost</button>
+            <button type="button" class="addr-chip" data-addr="Maximilianstraße 14, 93047 Regensburg">Altstadt</button>
+            <button type="button" class="addr-chip" data-addr="Theresienplatz 8, 94315 Straubing">Straubing</button>
+            <button type="button" class="addr-chip" data-addr="Luitpoldplatz 5, 94469 Deggendorf">Deggendorf</button>
+            <button type="button" class="addr-chip" data-addr="Marktplatz 3, 93073 Neutraubling">Neutraubling</button>
+          </div>
+
+          <div id="availability-result" class="availability-result" role="status" aria-live="polite">
+            <div>
+              <div class="availability-result__badge">
+                <span class="live-pulse"></span> Glasfaser-Check erfolgreich
+              </div>
+              <div id="result-title" class="availability-result__title"></div>
+              <div id="result-meta" class="availability-result__meta"></div>
+            </div>
+            <a href="#tarife" class="btn btn--blue btn--sm">Tarife entdecken</a>
+          </div>
+        </div>
+
+        <!-- 4 Signature Stats -->
+        <div class="hero__stats">
+          <div class="stat-card" data-snow-surface data-snow-max="12">
+            <div class="stat-card__value">2.000</div>
+            <div class="stat-card__label">Mbit/s echtes FTTH Glasfaser</div>
+          </div>
+          <div class="stat-card stat-card--gold" data-snow-surface data-snow-max="12">
+            <div class="stat-card__value">0 €</div>
+            <div class="stat-card__label">Miete für WLAN-FRITZ!Box</div>
+          </div>
+          <div class="stat-card" data-snow-surface data-snow-max="12">
+            <div class="stat-card__value">&lt; 5 ms</div>
+            <div class="stat-card__label">Ping im eigenen Kernnetz</div>
+          </div>
+          <div class="stat-card stat-card--gold" data-snow-surface data-snow-max="12">
+            <div class="stat-card__value">Seit 1997</div>
+            <div class="stat-card__label">Zuhause in Regensburg</div>
+          </div>
+        </div>
+
+        <!-- Hero Panoramic Photo Frame (Snow piles visibly on top of the image frame!) -->
+        <div class="hero-showcase">
+          <div class="snow-image-frame" data-snow-surface data-snow-hero data-snow-max="22">
+            <img
+              src="assets/images/regensburg-winter-hero.jpg"
+              alt="Verschneites Regensburg bei Nacht mit Steinerner Brücke, Dom und leuchtenden R-KOM Glasfaser-Lichtbahnen"
+              class="hero-showcase__img"
+            />
+            <div class="hero-showcase__overlay">
+              <div class="hero-showcase__caption">
+                <div class="hero-showcase__tag">★ Live Winter-Atmosphäre · Regensburg &amp; Ostbayern</div>
+                <div class="hero-showcase__title">Kommunikation einfach, immer — auch bei tiefstem Winterwetter.</div>
+              </div>
+              <div class="hero-showcase__pill">
+                <span class="live-pulse"></span>
+                <span>Netzstatus Ostbayern: 99,99 % aktiv</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHRISTMAS TARIFFS SECTION
+         ==================================================================== -->
+    <section id="tarife" class="section">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__kicker">★ Weihnachts-Aktion · 12 Monate Aktionspreis</div>
+          <h2 class="section__title" data-snow-text>
+            Unsere <em>Weihnachts-Tarife.</em>
+          </h2>
+          <p class="section__desc">
+            Volle Transparenz, regionale Fairness und modernste Hardware ohne monatliche
+            Routermiete. Wählen Sie das perfekte Glasfaser-Geschenk für Ihr Zuhause oder Ihr Unternehmen.
+          </p>
+        </div>
+
+        <div class="tariff-controls reveal">
+          <div class="segment-control" role="tablist" aria-label="Kundengruppe wählen">
+            <button type="button" class="segment-btn is-active" data-segment="privat" role="tab">Privatkunden</button>
+            <button type="button" class="segment-btn" data-segment="young" role="tab">Young (&lt;28)</button>
+            <button type="button" class="segment-btn" data-segment="business" role="tab">Geschäftskunden</button>
+          </div>
+
+          <label class="tv-toggle" title="R-KOM TV HD hinzubuchen">
+            <input type="checkbox" id="tv-toggle-input" />
+            <span class="toggle-track"></span>
+            <span>+ R-KOM TV HD (+9,95 €/Mt.)</span>
+          </label>
+        </div>
+
+        <div id="tariff-grid" class="tariff-grid">
+          <!-- Dynamically populated by js/app.js with data-snow-surface -->
+        </div>
+
+        <p class="tariff-footnote">
+          * 24 Monate Mindestvertragslaufzeit. Bei Neubau/Ausbau kostenloser Glasfaser-Hausanschluss gemäß Verfügbarkeit.
+          Alle Preise Privatkunden/Young inkl. MwSt., Geschäftskunden zzgl. MwSt. Auch 50 Mbit/s Einstieg (34,95 € dauerhaft) sowie bis 2.000 Mbit/s verfügbar.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE R-KOM GLASFASER ADVENTSKALENDER (24 Türchen)
+         ==================================================================== -->
+    <section id="advent" class="section section--tight">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__kicker">🎁 24 Tage Lichtgeschwindigkeit &amp; Regional-Tipps</div>
+          <h2 class="section__title" data-snow-text>
+            Der R-KOM <em>Adventskalender.</em>
+          </h2>
+          <p class="section__desc">
+            Jeden Tag im Dezember wartet hinter einem Türchen ein kleiner Weihnachts-Vorteil,
+            ein Regensburger Winter-Geheimtipp oder ein spannender Blick in unser Glasfasernetz.
+          </p>
+        </div>
+
+        <div class="advent-toolbar reveal">
+          <div class="advent-status">
+            <span>🎄</span>
+            <span id="advent-status-text">Heute ist der <strong>8. Dezember</strong> – Türchen 1 bis 8 sind geöffnet!</span>
+          </div>
+          <label class="tv-toggle" title="Alle 24 Türchen zum Testen freischalten">
+            <input type="checkbox" id="advent-preview-toggle" />
+            <span class="toggle-track"></span>
+            <span>Vorschau: Alle 24 Türchen testen</span>
+          </label>
+        </div>
+
+        <div id="advent-grid" class="advent-grid reveal">
+          <!-- Dynamically generated 24 doors by js/app.js -->
+        </div>
+
+        <div id="advent-reveal-card" class="advent-reveal-card" role="status" aria-live="polite">
+          <div>
+            <div id="advent-reveal-kicker" class="advent-reveal-card__kicker"></div>
+            <h3 id="advent-reveal-title" class="advent-reveal-card__title"></h3>
+            <p id="advent-reveal-text" class="advent-reveal-card__text"></p>
+          </div>
+          <button type="button" id="advent-reveal-cta" class="btn btn--primary btn--sm">Vorteil nutzen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VISUAL BENTO SHOWCASE — High-Res Images That Catch Falling Snow!
+         ==================================================================== -->
+    <section id="erlebniswelt" class="section section--tight">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__kicker">❄ Glasfaser zum Fühlen &amp; Staunen</div>
+          <h2 class="section__title" data-snow-text>
+            Festlich verbunden. <em>Eiskalt stabil.</em>
+          </h2>
+          <p class="section__desc">
+            Tipp: Bewegen Sie Ihre Maus über den Schnee auf den Überschriften und Bildern –
+            Sie können den frischen Pulverschnee wie von einer Winterscheibe wegwischen.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Cozy Bavarian Christmas Living Room -->
+          <article class="bento-card bento-card--wide reveal" data-snow-surface data-snow-max="18">
+            <div class="bento-card__media">
+              <img
+                src="assets/images/christmas-living-room.jpg"
+                alt="Festliches Wohnzimmer an Heiligabend mit 4K-Streaming und Video-Call über R-KOM Glasfaser"
+                loading="lazy"
+              />
+              <span class="bento-card__media-badge">★ Zuhause an Heiligabend</span>
+            </div>
+            <div class="bento-card__body">
+              <div>
+                <h3 class="bento-card__title">4K-Weihnachtskino &amp; Video-Grüße ohne eine einzige Sekunde Puffern.</h3>
+                <p class="bento-card__text">
+                  Wenn die ganze Familie unterm Christbaum zusammenkommt, streamen die Kinder ihren
+                  Lieblingsfilm in UHD, während Oma und Opa gestochen scharf per Video zugeschaltet sind.
+                  Echtes FTTH-Glasfaser teilt sich nicht mit der Nachbarschaft – Ihre volle Bandbreite gehört nur Ihnen.
+                </p>
+              </div>
+              <div class="bento-card__pills">
+                <span class="mini-pill">UHD / 4K IPTV &amp; Kabel-TV</span>
+                <span class="mini-pill">Bis 1.000 Mbit/s Upload</span>
+                <span class="mini-pill">Kein Abend-Einbruch</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Sleek Christmas Router Gift -->
+          <article class="bento-card bento-card--narrow reveal" data-snow-surface data-snow-max="18">
+            <div class="bento-card__media">
+              <img
+                src="assets/images/fiber-christmas-router.jpg"
+                alt="Moderner WLAN-Router umgeben von blau-goldenen Glasfaser-Lichtstrahlen und Tannenzweigen"
+                loading="lazy"
+              />
+              <span class="bento-card__media-badge">🎁 0 € Routermiete</span>
+            </div>
+            <div class="bento-card__body">
+              <div>
+                <h3 class="bento-card__title">Unser Weihnachtsgeschenk: Premium FRITZ!Box inklusive.</h3>
+                <p class="bento-card__text">
+                  Während andere monatlich draufzahlen lassen, erhalten Sie bei R-KOM Ihre moderne
+                  Wi-Fi 6 / Mesh FRITZ!Box für die gesamte Vertragslaufzeit einfach kostenlos dazu.
+                </p>
+              </div>
+              <div class="bento-card__pills">
+                <span class="mini-pill">Wi-Fi 6 &amp; Mesh</span>
+                <span class="mini-pill">0 € / Monat</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Data Center Ostbayern -->
+          <article class="bento-card bento-card--half reveal" data-snow-surface data-snow-max="18">
+            <div class="bento-card__media">
+              <img
+                src="assets/images/rkom-winter-datacenter.jpg"
+                alt="Modernes TÜV-zertifiziertes R-KOM Data Center Ostbayern im winterlichen Blaugold-Design"
+                loading="lazy"
+              />
+              <span class="bento-card__media-badge">🛡 TÜV TRUST IT Zertifiziert</span>
+            </div>
+            <div class="bento-card__body">
+              <div>
+                <h3 class="bento-card__title">Data Center Ostbayern: Ihre Daten bleiben dahoam.</h3>
+                <p class="bento-card__text">
+                  Für Geschäftskunden, Mittelstand und Kommunen betreibt R-KOM hochsichere,
+                  TÜV-zertifizierte Rechenzentren direkt in Regensburg – 100 % DSGVO-konform,
+                  energieeffizient und direkt an unser eigenes Glasfaser-Kernnetz gekoppelt.
+                </p>
+              </div>
+              <div class="bento-card__pills">
+                <span class="mini-pill">Colocation &amp; Serverhousing</span>
+                <span class="mini-pill">Standortvernetzung</span>
+                <span class="mini-pill">24/7 Monitoring</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Regional Heart & Service -->
+          <article class="bento-card bento-card--half reveal" data-snow-surface data-snow-max="18">
+            <div class="bento-card__body" style="justify-content: center; background: radial-gradient(circle at 85% 15%, rgba(239, 125, 0, 0.18), transparent 55%), radial-gradient(circle at 15% 85%, rgba(0, 149, 255, 0.22), transparent 60%);">
+              <div>
+                <div class="section__kicker" style="margin-bottom: 12px;">★ Telekommunikation mit regionaler Verantwortung</div>
+                <h3 class="bento-card__title" style="font-size: 1.85rem; margin-bottom: 14px;">
+                  Kein anonymes Callcenter.<br />Echte Nachbarn in Regensburg.
+                </h3>
+                <p class="bento-card__text" style="margin-bottom: 24px;">
+                  Als 100 % kommunales Tochterunternehmen der Stadt Regensburg investieren wir seit
+                  1997 direkt in unsere Heimat. Wenn Sie Fragen haben, erreichen Sie unsere Expertinnen
+                  und Experten telefonisch oder persönlich im Kundencenter in der Kastenmaierstraße 1.
+                </p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                <a href="tel:+499416985545" class="btn btn--blue btn--sm">Kundenservice: 0941 6985-545</a>
+                <button type="button" class="btn btn--glass btn--sm" onclick="window.openRkomModal('Kostenlose Beratung')">Rückruf vereinbaren</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE CHRISTMAS EVE SPEED SIMULATOR
+         ==================================================================== -->
+    <section id="haertetest" class="section">
+      <div class="container">
+        <div class="simulator-panel reveal" data-snow-surface data-snow-max="16">
+          <div>
+            <div class="section__kicker">⚡ Interaktiver Lichtgeschwindigkeit-Vergleich</div>
+            <h2 class="section__title" style="text-align: left; font-size: clamp(1.85rem, 3.2vw, 2.7rem);" data-snow-text>
+              Der <em>Heiligabend-Härtetest.</em>
+            </h2>
+            <p class="section__desc" style="text-align: left;">
+              Testen Sie, wie viel kostbare Weihnachtszeit Sie mit echtem R-KOM Glasfaser
+              (1.000 Mbit/s) gegenüber einer klassischen Kupfer-DSL-Leitung sparen:
+            </p>
+
+            <div class="sim-presets" role="group" aria-label="Szenario wählen">
+              <button type="button" class="sim-preset is-active" data-sim="movie">🎬 4K-Weihnachtsfilme (25 GB)</button>
+              <button type="button" class="sim-preset" data-sim="photos">📸 500 Familienfotos (Upload)</button>
+              <button type="button" class="sim-preset" data-sim="gaming">🎮 Neues Konsolen-Spiel (95 GB)</button>
+              <button type="button" class="sim-preset" data-sim="family">🎄 3× 4K + Video-Call</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="sim-bars">
+              <div class="sim-row sim-row--fiber">
+                <div class="sim-row__head">
+                  <span class="sim-row__label">R-KOM Glasfaser 1000 (FTTH)</span>
+                  <span id="sim-fiber-time" class="sim-row__time">ca. 3 Min. 20 Sek.</span>
+                </div>
+                <div class="sim-track">
+                  <div id="sim-fiber-bar" class="sim-fill sim-fill--fiber" style="width: 12%;"></div>
+                </div>
+              </div>
+
+              <div class="sim-row sim-row--dsl">
+                <div class="sim-row__head">
+                  <span class="sim-row__label">Herkömmliches DSL 50 (Kupfer)</span>
+                  <span id="sim-dsl-time" class="sim-row__time">ca. 68 Min.</span>
+                </div>
+                <div class="sim-track">
+                  <div id="sim-dsl-bar" class="sim-fill sim-fill--dsl" style="width: 98%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="sim-tip" class="sim-summary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DIGITAL CHRISTMAS GREETING CARD GENERATOR ("Grüße in Lichtgeschwindigkeit")
+         ==================================================================== -->
+    <section id="grusskarte" class="section section--tight">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__kicker">✉ Digitales Weihnachtsgruß-Studio</div>
+          <h2 class="section__title" data-snow-text>
+            Grüße in <em>Lichtgeschwindigkeit.</em>
+          </h2>
+          <p class="section__desc">
+            Gestalten Sie Ihre persönliche Regensburg-Weihnachtskarte mit eigenem Wunschtext
+            und laden Sie sie kostenlos als hochauflösendes Bild (PNG) herunter oder teilen Sie sie direkt vom Smartphone.
+          </p>
+        </div>
+
+        <div class="card-studio reveal">
+          <div class="card-studio__preview" data-snow-surface data-snow-max="16">
+            <canvas id="greeting-card-canvas" class="card-studio__canvas" width="1200" height="675" aria-label="Live-Vorschau Ihrer persönlichen R-KOM Weihnachtskarte"></canvas>
+          </div>
+
+          <div class="card-studio__controls" data-snow-surface data-snow-max="14">
+            <div class="card-studio__field">
+              <label for="card-to">Für wen ist die Karte?</label>
+              <input id="card-to" type="text" value="Liebe Familie &amp; Freunde" maxlength="44" />
+            </div>
+
+            <div class="card-studio__field">
+              <label for="card-msg">Ihre persönliche Weihnachtsbotschaft</label>
+              <textarea id="card-msg" rows="3" maxlength="160">Frohe Weihnachten und glänzende Feiertage voller Wärme, Licht und wunderbarer Momente aus Regensburg!</textarea>
+              <div class="card-presets" style="margin-top: 8px;">
+                <button type="button" class="card-preset-btn" data-preset="Frohe Weihnachten und glänzende Feiertage voller Wärme, Licht und wunderbarer Momente aus Regensburg!">Klassisch</button>
+                <button type="button" class="card-preset-btn" data-preset="Weihnachtsgrüße in Lichtgeschwindigkeit – auf ein blitzschnelles, gesundes und glückliches neues Jahr!">Glasfaser-Gruß</button>
+                <button type="button" class="card-preset-btn" data-preset="Ois Guade und a wunderschöne, stade Weihnachtszeit aus dem verschneiten Ostbayern!">Bayrisch</button>
+              </div>
+            </div>
+
+            <div class="card-studio__field">
+              <label for="card-from">Absender</label>
+              <input id="card-from" type="text" value="Herzliche Grüße aus Ostbayern" maxlength="44" />
+            </div>
+
+            <div class="card-studio__field">
+              <label>Festlicher Stil</label>
+              <div class="card-style-pills">
+                <button type="button" class="card-style-pill is-active" data-card-style="midnight">❄ Regensburg Nacht</button>
+                <button type="button" class="card-style-pill" data-card-style="crimson">🎄 Festliches Rot</button>
+                <button type="button" class="card-style-pill" data-card-style="gold">★ Goldener Glanz</button>
+              </div>
+            </div>
+
+            <div class="card-studio__actions">
+              <button type="button" id="card-download-btn" class="btn btn--primary">
+                ⬇ Karte als PNG laden
+              </button>
+              <button type="button" id="card-share-btn" class="btn btn--glass">
+                📤 Teilen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE OSTBAYERN FIBER NETWORK WINTER MAP
+         ==================================================================== -->
+    <section id="netz" class="section section--tight">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__kicker">✦ Initiative Zukunft – Glasfaser Ostbayern</div>
+          <h2 class="section__title" data-snow-text>
+            Ein Netz voller <em>Weihnachtslicht.</em>
+          </h2>
+          <p class="section__desc">
+            Klicken oder fahren Sie über die Städte unserer Region – erleben Sie, wie unsere
+            Glasfaser-Datenautobahn Regensburg und ganz Ostbayern verbindet.
+          </p>
+        </div>
+
+        <div class="map-layout reveal">
+          <div class="map-card" data-snow-surface data-snow-max="16">
+            <svg class="ostbayern-svg" viewBox="0 0 680 420" role="img" aria-label="Interaktive R-KOM Glasfaserkarte Ostbayern">
+              <defs>
+                <linearGradient id="fiberLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="55%" stop-color="#F7B955" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+                <radialGradient id="regionGlow" cx="45%" cy="48%" r="55%">
+                  <stop offset="0%" stop-color="rgba(0, 120, 215, 0.24)" />
+                  <stop offset="100%" stop-color="rgba(4, 11, 26, 0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- Subtle Geographic Glow & Danube River Curve -->
+              <rect x="0" y="0" width="680" height="420" rx="18" fill="url(#regionGlow)" />
+              <path d="M 40 245 Q 170 210, 265 215 T 455 268 T 640 315" fill="none" stroke="rgba(56, 189, 248, 0.14)" stroke-width="18" stroke-linecap="round" />
+              <text x="535" y="338" fill="rgba(186, 230, 253, 0.32)" font-size="11" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="3">DONAU</text>
+
+              <!-- Stylized Ostbayern Constellation Grid -->
+              <g opacity="0.22" stroke="#38BDF8" stroke-width="0.6">
+                <line x1="0" y1="105" x2="680" y2="105" />
+                <line x1="0" y1="210" x2="680" y2="210" />
+                <line x1="0" y1="315" x2="680" y2="315" />
+                <line x1="170" y1="0" x2="170" y2="420" />
+                <line x1="340" y1="0" x2="340" y2="420" />
+                <line x1="510" y1="0" x2="510" y2="420" />
+              </g>
+
+              <!-- Glowing Animated Fiber Backbone Routes -->
+              <!-- Regensburg <-> Schwandorf -->
+              <path class="fiber-route" d="M 255 210 Q 260 140, 295 85" />
+              <path class="fiber-route--pulse" d="M 255 210 Q 260 140, 295 85" />
+
+              <!-- Regensburg <-> Neutraubling -->
+              <path class="fiber-route" d="M 255 210 Q 295 225, 330 236" />
+              <path class="fiber-route--pulse" d="M 255 210 Q 295 225, 330 236" />
+
+              <!-- Neutraubling <-> Straubing -->
+              <path class="fiber-route" d="M 330 236 Q 388 258, 442 268" />
+              <path class="fiber-route--pulse" d="M 330 236 Q 388 258, 442 268" />
+
+              <!-- Straubing <-> Plattling -->
+              <path class="fiber-route" d="M 442 268 Q 492 285, 530 296" />
+              <path class="fiber-route--pulse" d="M 442 268 Q 492 285, 530 296" />
+
+              <!-- Straubing <-> Deggendorf -->
+              <path class="fiber-route" d="M 442 268 Q 515 232, 578 228" />
+              <path class="fiber-route--pulse" d="M 442 268 Q 515 232, 578 228" />
+
+              <!-- Plattling <-> Deggendorf -->
+              <path class="fiber-route" d="M 530 296 Q 560 264, 578 228" />
+              <path class="fiber-route--pulse" d="M 530 296 Q 560 264, 578 228" />
+
+              <!-- Interactive City Nodes -->
+              <g class="city-node is-active" data-city="regensburg" transform="translate(255, 210)">
+                <circle class="node-ring" r="16" />
+                <circle class="node-core" r="6" />
+                <text x="-48" y="-24">★ REGENSBURG (HQ)</text>
+              </g>
+
+              <g class="city-node" data-city="schwandorf" transform="translate(295, 85)">
+                <circle class="node-ring" r="12" />
+                <circle class="node-core" r="4.5" />
+                <text x="18" y="4">Schwandorf</text>
+              </g>
+
+              <g class="city-node" data-city="neutraubling" transform="translate(330, 236)">
+                <circle class="node-ring" r="11" />
+                <circle class="node-core" r="4.5" />
+                <text x="-38" y="28">Neutraubling</text>
+              </g>
+
+              <g class="city-node" data-city="straubing" transform="translate(442, 268)">
+                <circle class="node-ring" r="13" />
+                <circle class="node-core" r="5" />
+                <text x="-28" y="-20">Straubing</text>
+              </g>
+
+              <g class="city-node" data-city="plattling" transform="translate(530, 296)">
+                <circle class="node-ring" r="11" />
+                <circle class="node-core" r="4.5" />
+                <text x="-22" y="28">Plattling</text>
+              </g>
+
+              <g class="city-node" data-city="deggendorf" transform="translate(578, 228)">
+                <circle class="node-ring" r="13" />
+                <circle class="node-core" r="5" />
+                <text x="-42" y="-20">Deggendorf</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="map-info" data-snow-surface data-snow-max="16">
+            <div>
+              <div id="map-badge" class="map-info__badge">Hauptsitz &amp; Glasfaser-Metropole</div>
+              <h3 id="map-city" class="map-info__city">Regensburg</h3>
+              <p id="map-desc" class="map-info__desc"></p>
+
+              <div class="map-info__metrics">
+                <div class="map-metric">
+                  <div id="map-speed" class="map-metric__val">Bis 2.000 Mbit/s</div>
+                  <div class="map-metric__lbl">Max. Bandbreite</div>
+                </div>
+                <div class="map-metric">
+                  <div id="map-status" class="map-metric__val" style="color: #6ee7b7;">FTTH Aktiv</div>
+                  <div class="map-metric__lbl">Ausbaustatus</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary" onclick="window.openRkomModal('Glasfaser-Verfügbarkeit Ostbayern')">
+              Für meinen Ort anfragen
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         AWARDS & TRUST SECTION
+         ==================================================================== -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="trust-grid reveal">
+          <div class="trust-card" data-snow-surface data-snow-max="12">
+            <div class="trust-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <h3 class="trust-card__title">Best Business Award Gold</h3>
+            <p class="trust-card__text">Ausgezeichnet für nachhaltige Unternehmensführung, Innovationskraft und regionale Verantwortung im Raum Donau-Moldau.</p>
+          </div>
+
+          <div class="trust-card" data-snow-surface data-snow-max="12">
+            <div class="trust-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="trust-card__title">TÜV TRUST IT Rechenzentrum</h3>
+            <p class="trust-card__text">Mehrfach zertifizierte Sicherheit, Hochverfügbarkeit und Energieeffizienz im eigenen Data Center Ostbayern.</p>
+          </div>
+
+          <div class="trust-card" data-snow-surface data-snow-max="12">
+            <div class="trust-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <h3 class="trust-card__title">EcoZert &amp; CrefoZert</h3>
+            <p class="trust-card__text">Doppel-Auszeichnung von Creditreform für nachhaltiges Wirtschaften (ESG) und erstklassige finanzielle Stabilität.</p>
+          </div>
+
+          <div class="trust-card" data-snow-surface data-snow-max="12">
+            <div class="trust-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="trust-card__title">100 % Stadt Regensburg</h3>
+            <p class="trust-card__text">Kommunale Stärke seit 1997: Verlässlichkeit, kurze Wege und persönliche Betreuung statt anonymer Großkonzerne.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FESTIVE FINAL CTA BANNER
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal" data-snow-surface data-snow-max="20">
+          <div class="section__kicker" style="justify-content: center;">★ Herzliche Weihnachtsgrüße aus Regensburg</div>
+          <h2 class="cta-banner__title" data-snow-text>
+            Frohe Weihnachten, <em>Ostbayern.</em>
+          </h2>
+          <p class="cta-banner__text">
+            Wir wünschen Ihnen besinnliche Feiertage voller Wärme, glänzender Momente und
+            einem blitzschnellen Start ins neue Jahr. Sichern Sie sich jetzt Ihren R-KOM
+            Weihnachts-Tarif mit kostenloser FRITZ!Box.
+          </p>
+          <div class="cta-banner__actions">
+            <button type="button" class="btn btn--primary" onclick="window.openRkomModal('Glasfaser 300')">
+              Weihnachts-Tarif anfragen
+            </button>
+            <a href="tel:+499416985545" class="btn btn--glass">
+              Direkt anrufen: 0941 6985-545
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       AUTHENTIC R-KOM FOOTER
+       ==================================================================== -->
+  <footer id="kontakt" class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#top" class="brand">
+            <div class="brand__mark">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M5 22V6h8.2c3.5 0 5.8 1.9 5.8 5 0 2.3-1.3 4-3.5 4.7L20.5 22h-4.3l-4.4-5.7H9V22H5zm4-9.1h3.9c1.4 0 2.2-.7 2.2-1.9s-.8-1.9-2.2-1.9H9v3.8z" fill="#FFFFFF"/>
+                <circle cx="22" cy="8" r="2.4" fill="#38BDF8"/>
+                <path d="M18 11.5c1.8-.4 3.2-1.6 3.8-3.3" stroke="#F7B955" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="brand__text">
+              <span class="brand__name">R-KOM<span>.</span></span>
+              <span class="brand__sub">Kommunikation einfach, immer</span>
+            </div>
+          </a>
+          <p class="footer__about">
+            R-KOM Regensburger Telekommunikationsgesellschaft mbH – Ihr regionaler Glasfaser-,
+            Internet-, TV- und Rechenzentrumspartner für Regensburg und ganz Ostbayern seit 1997.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Produkte</h4>
+          <ul class="footer__list">
+            <li><a href="#tarife">Glasfaser Privatkunden</a></li>
+            <li><a href="#tarife">Young-Tarife (&lt;28 Jahre)</a></li>
+            <li><a href="#tarife">Geschäftskunden &amp; Business</a></li>
+            <li><a href="#erlebniswelt">R-KOM TV (IPTV &amp; Kabel)</a></li>
+            <li><a href="#erlebniswelt">Data Center Ostbayern</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Kundencenter</h4>
+          <ul class="footer__list">
+            <li>R-KOM GmbH</li>
+            <li>Kastenmaierstraße 1</li>
+            <li>93055 Regensburg</li>
+            <li style="margin-top: 6px; color: var(--rkom-ice);">Mo–Fr: 08:00 – 18:00 Uhr</li>
+            <li style="color: var(--rkom-ice);">Sa: 09:00 – 14:00 Uhr</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Direkter Kontakt</h4>
+          <ul class="footer__list">
+            <li>Beratung: <a href="tel:+499416985545"><strong>0941 6985-545</strong></a></li>
+            <li>Technik: <a href="tel:+499416985540"><strong>0941 6985-540</strong></a></li>
+            <li>E-Mail: <a href="mailto:info@r-kom.de">info@r-kom.de</a></li>
+            <li>Web: <a href="https://www.r-kom.de" target="_blank" rel="noopener">www.r-kom.de</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 R-KOM Regensburger Telekommunikationsgesellschaft mbH · Weihnachts-Edition</span>
+        <span>Mit ♥ &amp; Lichtgeschwindigkeit gestaltet für Regensburg &amp; Ostbayern</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       FLOATING INTERACTIVE SNOW CONTROL HUD (Collapsible on Smartphones)
+       ==================================================================== -->
+  <aside id="snow-hud" class="snow-hud" aria-label="Schnee-Effekt Steuerung">
+    <div class="snow-hud__controls">
+      <button type="button" class="snow-hud__btn" data-snow-mode="gentle" title="Sanfter Schneefall">Sanft</button>
+      <button type="button" class="snow-hud__btn is-active" data-snow-mode="festive" title="Festlicher Winterzauber">❄ Festlich</button>
+      <button type="button" class="snow-hud__btn" data-snow-mode="blizzard" title="Starker Schneesturm + Frostfenster">Schneesturm</button>
+      <span class="snow-hud__divider" aria-hidden="true"></span>
+      <button type="button" id="snow-shake-btn" class="snow-hud__btn snow-hud__btn--shake" title="Gesammelten Schnee von Buchstaben & Bildern abschütteln">
+        ✨ Abschütteln
+      </button>
+      <button type="button" id="sleigh-trigger-btn" class="snow-hud__btn" title="Weihnachtsmann-Schlitten starten">
+        🛷 Schlitten
+      </button>
+      <button type="button" id="snow-sound-btn" class="snow-hud__btn" aria-pressed="false" title="Sanfte Winterklänge ein-/ausschalten">
+        <span>🔕</span> Klang
+      </button>
+    </div>
+    <button type="button" id="snow-hud-mobile-toggle" class="snow-hud__mobile-toggle" aria-expanded="false" aria-label="Winter-Effekte öffnen">
+      ❄ Winter-Effekte
+    </button>
+  </aside>
+
+  <!-- ====================================================================
+       CONSULTATION / ORDER MODAL
+       ==================================================================== -->
+  <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Schließen">&times;</button>
+      <div class="section__kicker" style="margin-bottom: 8px;">★ R-KOM Weihnachts-Service</div>
+      <h3 id="modal-heading" style="font-family: var(--font-display); font-size: 1.65rem; margin-bottom: 8px;">
+        Unverbindlich anfragen
+      </h3>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 22px;">
+        Unser Regensburger Team prüft Ihren Anschluss persönlich und meldet sich zeitnah bei Ihnen.
+      </p>
+
+      <form id="modal-form">
+        <div class="modal-field">
+          <label for="modal-tariff">Gewünschter Weihnachts-Tarif</label>
+          <select id="modal-tariff" required>
+            <option value="Glasfaser 150">Glasfaser 150 (24,95 €/Mt.)</option>
+            <option value="Glasfaser 300" selected>Glasfaser 300 – Empfehlung (29,95 €/Mt.)</option>
+            <option value="Glasfaser 600">Glasfaser 600 (34,95 €/Mt.)</option>
+            <option value="Glasfaser 1000">Glasfaser 1000 Gigabit (39,95 €/Mt.)</option>
+            <option value="Business Symmetrisch 500">Business Symmetrisch 500</option>
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <label for="modal-name">Ihr Name</label>
+          <input id="modal-name" type="text" placeholder="Max Mustermann" required />
+        </div>
+
+        <div class="modal-field">
+          <label for="modal-address">Anschlussadresse (Straße, PLZ, Ort)</label>
+          <input id="modal-address" type="text" placeholder="z. B. Maximilianstraße 12, 93047 Regensburg" required />
+        </div>
+
+        <div class="modal-field">
+          <label for="modal-contact">Telefon oder E-Mail</label>
+          <input id="modal-contact" type="text" placeholder="0941 ... oder name@beispiel.de" required />
+        </div>
+
+        <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 8px;">
+          Weihnachts-Anfrage absenden
+        </button>
+
+        <div id="modal-feedback" style="display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; font-size: 0.88rem;">
+          ★ Vielen Dank! Ihre Weihnachts-Anfrage wurde vorgemerkt. Unser Team in Regensburg wünscht frohe Festtage!
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/snow-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
