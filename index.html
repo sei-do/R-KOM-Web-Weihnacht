@@ -10,10 +10,10 @@
   <!-- Inline Festive Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230066B3'/%3E%3Cstop offset='1' stop-color='%23041126'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 10v44M13 21l38 22M51 21L13 43' stroke='%2338BDF8' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23F7B955'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Architectural Tech Display + Editorial Winter Serif -->
+  <!-- Google Fonts: Official R-KOM Roboto + Modern Display + Festive Winter Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=Roboto:wght@400;500;700;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -92,11 +92,11 @@
   <header class="navbar" role="banner">
     <div class="container navbar__inner">
       <a href="#top" class="brand" aria-label="R-KOM Startseite">
-        <div class="brand__mark">
-          <!-- Festive Minimalist Santa Hat perched on the R-KOM Logo Mark -->
+        <div class="brand__logo-wrap">
+          <!-- Festive Minimalist Santa Hat perched on the official R-KOM Logo -->
           <svg class="brand__hat" viewBox="0 0 36 24" fill="none" aria-hidden="true">
-            <path d="M5 17 C8 5, 19 2, 29 9 C24 10, 21 13, 21 17 Z" fill="url(#hatRedGrad)" stroke="rgba(255,232,179,0.55)" stroke-width="0.9"/>
-            <rect x="3" y="15.5" width="20" height="4.4" rx="2.2" fill="#F8FAFC"/>
+            <path d="M5 17 C8 5, 19 2, 29 9 C24 10, 21 13, 21 17 Z" fill="url(#hatRedGrad)" stroke="rgba(255,232,179,0.6)" stroke-width="0.9"/>
+            <rect x="3" y="15.5" width="20" height="4.4" rx="2.2" fill="#FFFFFF"/>
             <circle cx="30.5" cy="9.8" r="3.2" fill="#FFFFFF"/>
             <defs>
               <linearGradient id="hatRedGrad" x1="5" y1="4" x2="28" y2="17">
@@ -105,28 +105,23 @@
               </linearGradient>
             </defs>
           </svg>
-          <!-- Custom R-KOM Fiber Emblem -->
-          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <path d="M5 22V6h8.2c3.5 0 5.8 1.9 5.8 5 0 2.3-1.3 4-3.5 4.7L20.5 22h-4.3l-4.4-5.7H9V22H5zm4-9.1h3.9c1.4 0 2.2-.7 2.2-1.9s-.8-1.9-2.2-1.9H9v3.8z" fill="#FFFFFF"/>
-            <circle cx="22" cy="8" r="2.4" fill="#38BDF8"/>
-            <path d="M18 11.5c1.8-.4 3.2-1.6 3.8-3.3" stroke="#F7B955" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-          <!-- Festive Christmas Star Accent -->
+          <img src="assets/images/rkom-logo-original.png" alt="R-KOM Logo" class="brand__logo-img" />
           <svg class="brand__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4z"/>
           </svg>
         </div>
-        <div class="brand__text">
-          <span class="brand__name">R-KOM<span>.</span></span>
-          <span class="brand__sub">Glasfaser Ostbayern · Winter</span>
+        <span class="brand__divider" aria-hidden="true"></span>
+        <div class="brand__edition">
+          <span class="brand__edition-top">★ Weihnachts-Edition</span>
+          <span class="brand__edition-sub">Glasfaser Ostbayern</span>
         </div>
       </a>
 
       <nav aria-label="Hauptnavigation">
         <ul class="nav-links">
-          <li><a href="#tarife">Tarife</a></li>
-          <li><a href="#advent">Adventskalender</a></li>
+          <li><a href="#tarife">Weihnachts-Tarife</a></li>
           <li><a href="#erlebniswelt">Erlebniswelt</a></li>
+          <li><a href="#haertetest">Speed-Check</a></li>
           <li><a href="#grusskarte">Grußkarte</a></li>
           <li><a href="#netz">Ostbayern-Netz</a></li>
         </ul>
@@ -152,13 +147,12 @@
     <div class="mobile-drawer__panel">
       <div>
         <div class="mobile-drawer__head">
-          <span class="brand__name" style="font-size: 1.2rem;">R-KOM<span>.</span> <small style="font-size:0.7rem;color:var(--rkom-gold);font-weight:600;letter-spacing:0.1em;">WEIHNACHT</small></span>
+          <img src="assets/images/rkom-logo-original.png" alt="R-KOM" style="height: 24px; width: auto;" />
           <button type="button" id="mobile-drawer-close" class="modal-close" style="position:static;" aria-label="Menü schließen">&times;</button>
         </div>
         <ul class="mobile-drawer__links">
-          <li><a href="#tarife">Weihnachts-Tarife <span>→</span></a></li>
-          <li><a href="#advent">Adventskalender (24 Türchen) <span>🎁</span></a></li>
-          <li><a href="#erlebniswelt">Winter-Erlebniswelt <span>❄</span></a></li>
+          <li><a href="#tarife">Weihnachts-Tarife <span>🎁</span></a></li>
+          <li><a href="#erlebniswelt">Winter-Erlebniswelt <span>🎄</span></a></li>
           <li><a href="#haertetest">Heiligabend-Speed-Check <span>⚡</span></a></li>
           <li><a href="#grusskarte">Grußkarte gestalten <span>✉</span></a></li>
           <li><a href="#netz">Ostbayern-Glasfasernetz <span>✦</span></a></li>
@@ -178,6 +172,98 @@
          HERO SECTION — Snow falls & accumulates directly on every letter + hero photo!
          ==================================================================== -->
     <section class="hero">
+      <!-- Festive Frosted Pine Boughs & Swaying Christmas Baubles (Left & Right) -->
+      <svg class="pine-garland pine-garland--left" viewBox="0 0 320 190" fill="none" aria-hidden="true">
+        <!-- Pine Bough Sweeps -->
+        <path d="M-10 12 Q85 18, 175 42 Q235 58, 290 28" stroke="#0F6B4E" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-8 14 Q95 28, 195 36 Q245 40, 295 16" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+        <!-- Delicate Pine Needles & Snow Dusting -->
+        <g stroke="#22C55E" stroke-width="2" stroke-linecap="round" opacity="0.72">
+          <path d="M22 14 L12 40 M36 16 L30 44 M56 20 L48 48 M78 24 L74 52 M102 28 L98 56 M128 32 L126 58 M156 36 L158 60 M186 38 L192 58 M218 36 L228 54 M250 30 L264 46"/>
+          <path d="M30 14 L46 4 M64 18 L82 6 M108 26 L128 12 M152 34 L172 18 M204 36 L224 18"/>
+        </g>
+        <path d="M10 11 Q85 16, 172 36 Q230 48, 282 22" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round" opacity="0.78"/>
+        <!-- Hanging Bauble 1: Festive Crimson -->
+        <g class="bauble-sway" style="--swing-dur: 4.2s; --swing-delay: 0s;">
+          <line x1="74" y1="24" x2="74" y2="96" stroke="#FFD275" stroke-width="1.5"/>
+          <rect x="68" y="92" width="12" height="7" rx="2" fill="#F59E0B"/>
+          <circle cx="74" cy="120" r="22" fill="url(#baubleRed)"/>
+          <ellipse cx="66" cy="112" rx="5" ry="9" transform="rotate(-24 66 112)" fill="rgba(255,255,255,0.42)"/>
+        </g>
+        <!-- Hanging Bauble 2: Official R-KOM Blue -->
+        <g class="bauble-sway" style="--swing-dur: 5.1s; --swing-delay: -1.4s;">
+          <line x1="158" y1="36" x2="158" y2="86" stroke="#CDEEFF" stroke-width="1.4"/>
+          <rect x="153" y="83" width="10" height="6" rx="2" fill="#E0F2FE"/>
+          <circle cx="158" cy="107" r="18" fill="url(#baubleBlue)"/>
+          <ellipse cx="152" cy="100" rx="4" ry="7" transform="rotate(-22 152 100)" fill="rgba(255,255,255,0.46)"/>
+        </g>
+        <!-- Hanging Star Ornament: R-KOM Orange Gold -->
+        <g class="bauble-sway" style="--swing-dur: 3.8s; --swing-delay: -0.7s;">
+          <line x1="234" y1="34" x2="234" y2="74" stroke="#FFD275" stroke-width="1.3"/>
+          <path d="M234 70 L238 82 L250 86 L238 90 L234 102 L230 90 L218 86 L230 82 Z" fill="url(#baubleGold)"/>
+        </g>
+        <!-- Holly Berries -->
+        <circle cx="44" cy="24" r="4" fill="#E11D48"/>
+        <circle cx="52" cy="28" r="3.6" fill="#C81E3A"/>
+        <circle cx="46" cy="31" r="3.4" fill="#FB7185"/>
+        <defs>
+          <radialGradient id="baubleRed" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FB7185"/>
+            <stop offset="50%" stop-color="#E11D48"/>
+            <stop offset="100%" stop-color="#881337"/>
+          </radialGradient>
+          <radialGradient id="baubleBlue" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#71C3E5"/>
+            <stop offset="52%" stop-color="#0477BC"/>
+            <stop offset="100%" stop-color="#033154"/>
+          </radialGradient>
+          <linearGradient id="baubleGold" x1="218" y1="70" x2="250" y2="102">
+            <stop offset="0%" stop-color="#FFF0D1"/>
+            <stop offset="50%" stop-color="#FFD275"/>
+            <stop offset="100%" stop-color="#EF7D00"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <svg class="pine-garland pine-garland--right" viewBox="0 0 320 190" fill="none" aria-hidden="true">
+        <path d="M-10 12 Q85 18, 175 42 Q235 58, 290 28" stroke="#0F6B4E" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-8 14 Q95 28, 195 36 Q245 40, 295 16" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+        <g stroke="#22C55E" stroke-width="2" stroke-linecap="round" opacity="0.72">
+          <path d="M22 14 L12 40 M36 16 L30 44 M56 20 L48 48 M78 24 L74 52 M102 28 L98 56 M128 32 L126 58 M156 36 L158 60 M186 38 L192 58 M218 36 L228 54 M250 30 L264 46"/>
+        </g>
+        <path d="M10 11 Q85 16, 172 36 Q230 48, 282 22" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round" opacity="0.78"/>
+        <g class="bauble-sway" style="--swing-dur: 4.6s; --swing-delay: -0.9s;">
+          <line x1="74" y1="24" x2="74" y2="96" stroke="#FFD275" stroke-width="1.5"/>
+          <rect x="68" y="92" width="12" height="7" rx="2" fill="#F59E0B"/>
+          <circle cx="74" cy="120" r="22" fill="url(#baubleGold2)"/>
+          <ellipse cx="66" cy="112" rx="5" ry="9" transform="rotate(-24 66 112)" fill="rgba(255,255,255,0.45)"/>
+        </g>
+        <g class="bauble-sway" style="--swing-dur: 4.1s; --swing-delay: -2.1s;">
+          <line x1="158" y1="36" x2="158" y2="86" stroke="#FFD275" stroke-width="1.4"/>
+          <rect x="153" y="83" width="10" height="6" rx="2" fill="#FFD275"/>
+          <circle cx="158" cy="107" r="18" fill="url(#baubleRed2)"/>
+          <ellipse cx="152" cy="100" rx="4" ry="7" transform="rotate(-22 152 100)" fill="rgba(255,255,255,0.44)"/>
+        </g>
+        <g class="bauble-sway" style="--swing-dur: 3.9s; --swing-delay: -0.4s;">
+          <line x1="234" y1="34" x2="234" y2="74" stroke="#71C3E5" stroke-width="1.3"/>
+          <path d="M234 70 L238 82 L250 86 L238 90 L234 102 L230 90 L218 86 L230 82 Z" fill="#71C3E5"/>
+        </g>
+        <circle cx="44" cy="24" r="4" fill="#E11D48"/>
+        <circle cx="52" cy="28" r="3.6" fill="#C81E3A"/>
+        <defs>
+          <radialGradient id="baubleGold2" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFF0D1"/>
+            <stop offset="50%" stop-color="#EF7D00"/>
+            <stop offset="100%" stop-color="#9A3412"/>
+          </radialGradient>
+          <radialGradient id="baubleRed2" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FB7185"/>
+            <stop offset="50%" stop-color="#E11D48"/>
+            <stop offset="100%" stop-color="#881337"/>
+          </radialGradient>
+        </defs>
+      </svg>
+
       <div class="hero__bg" aria-hidden="true">
         <img src="assets/images/regensburg-winter-hero.jpg" alt="" class="hero__bg-image" />
         <div class="hero__bg-scrim"></div>
@@ -338,48 +424,9 @@
       </div>
     </section>
 
-    <!-- ====================================================================
-         INTERACTIVE R-KOM GLASFASER ADVENTSKALENDER (24 Türchen)
-         ==================================================================== -->
-    <section id="advent" class="section section--tight">
-      <div class="container">
-        <div class="section__header reveal">
-          <div class="section__kicker">🎁 24 Tage Lichtgeschwindigkeit &amp; Regional-Tipps</div>
-          <h2 class="section__title" data-snow-text>
-            Der R-KOM <em>Adventskalender.</em>
-          </h2>
-          <p class="section__desc">
-            Jeden Tag im Dezember wartet hinter einem Türchen ein kleiner Weihnachts-Vorteil,
-            ein Regensburger Winter-Geheimtipp oder ein spannender Blick in unser Glasfasernetz.
-          </p>
-        </div>
-
-        <div class="advent-toolbar reveal">
-          <div class="advent-status">
-            <span>🎄</span>
-            <span id="advent-status-text">Heute ist der <strong>8. Dezember</strong> – Türchen 1 bis 8 sind geöffnet!</span>
-          </div>
-          <label class="tv-toggle" title="Alle 24 Türchen zum Testen freischalten">
-            <input type="checkbox" id="advent-preview-toggle" />
-            <span class="toggle-track"></span>
-            <span>Vorschau: Alle 24 Türchen testen</span>
-          </label>
-        </div>
-
-        <div id="advent-grid" class="advent-grid reveal">
-          <!-- Dynamically generated 24 doors by js/app.js -->
-        </div>
-
-        <div id="advent-reveal-card" class="advent-reveal-card" role="status" aria-live="polite">
-          <div>
-            <div id="advent-reveal-kicker" class="advent-reveal-card__kicker"></div>
-            <h3 id="advent-reveal-title" class="advent-reveal-card__title"></h3>
-            <p id="advent-reveal-text" class="advent-reveal-card__text"></p>
-          </div>
-          <button type="button" id="advent-reveal-cta" class="btn btn--primary btn--sm">Vorteil nutzen</button>
-        </div>
-      </div>
-    </section>
+    <div class="festive-divider" aria-hidden="true">
+      <span class="festive-divider__glyph">❄ ✦ 🎄 ✦ ❄</span>
+    </div>
 
     <!-- ====================================================================
          VISUAL BENTO SHOWCASE — High-Res Images That Catch Falling Snow!
@@ -477,23 +524,72 @@
             </div>
           </article>
 
-          <!-- Card 4: Regional Heart & Service -->
+          <!-- Card 4: Interactive Glowing R-KOM Glasfaser-Christbaum + Regensburg Heart -->
           <article class="bento-card bento-card--half reveal" data-snow-surface data-snow-max="18">
-            <div class="bento-card__body" style="justify-content: center; background: radial-gradient(circle at 85% 15%, rgba(239, 125, 0, 0.18), transparent 55%), radial-gradient(circle at 15% 85%, rgba(0, 149, 255, 0.22), transparent 60%);">
-              <div>
-                <div class="section__kicker" style="margin-bottom: 12px;">★ Telekommunikation mit regionaler Verantwortung</div>
-                <h3 class="bento-card__title" style="font-size: 1.85rem; margin-bottom: 14px;">
-                  Kein anonymes Callcenter.<br />Echte Nachbarn in Regensburg.
-                </h3>
-                <p class="bento-card__text" style="margin-bottom: 24px;">
-                  Als 100 % kommunales Tochterunternehmen der Stadt Regensburg investieren wir seit
-                  1997 direkt in unsere Heimat. Wenn Sie Fragen haben, erreichen Sie unsere Expertinnen
-                  und Experten telefonisch oder persönlich im Kundencenter in der Kastenmaierstraße 1.
-                </p>
+            <div class="fiber-tree-card">
+              <div id="fiber-tree-stage" class="fiber-tree-stage" role="button" tabindex="0" aria-label="R-KOM Glasfaser-Christbaum Beleuchtung wechseln">
+                <svg id="fiber-tree-svg" class="fiber-tree-svg" viewBox="0 0 220 270" fill="none">
+                  <!-- Soft Under-Tree Snow Glow -->
+                  <ellipse cx="110" cy="248" rx="76" ry="13" fill="rgba(113,195,229,0.22)"/>
+                  <!-- Tree Trunk & Festive Gift Boxes -->
+                  <rect x="98" y="218" width="24" height="28" rx="4" fill="#78350F"/>
+                  <rect x="52" y="220" width="32" height="26" rx="5" fill="#C81E3A" stroke="#FFD275" stroke-width="1.5"/>
+                  <path d="M68 220 V246 M52 233 H84" stroke="#FFD275" stroke-width="2.4"/>
+                  <rect x="136" y="224" width="30" height="22" rx="5" fill="#0477BC" stroke="#71C3E5" stroke-width="1.5"/>
+                  <path d="M151 224 V246 M136 235 H166" stroke="#EF7D00" stroke-width="2.4"/>
+                  <!-- Layered Pine Silhouettes -->
+                  <path d="M110 38 L178 222 H42 Z" fill="url(#treePineGrad)" opacity="0.92"/>
+                  <path d="M110 54 L164 168 H56 Z" fill="rgba(15,107,78,0.85)"/>
+                  <path d="M110 38 L148 118 H72 Z" fill="rgba(22,128,88,0.88)"/>
+                  <!-- Glowing Optical Fiber Light Garlands -->
+                  <path class="tree-garland" d="M84 94 Q112 110, 140 98" stroke="#71C3E5" stroke-width="3" stroke-linecap="round"/>
+                  <path class="tree-garland" d="M68 142 Q112 162, 156 144" stroke="#EF7D00" stroke-width="3.2" stroke-linecap="round"/>
+                  <path class="tree-garland" d="M52 190 Q112 214, 170 192" stroke="#FFD275" stroke-width="3.4" stroke-linecap="round"/>
+                  <!-- Twinkling Fiber Ornaments -->
+                  <g id="tree-ornaments">
+                    <circle class="tree-ornament" cx="98" cy="86" r="5.5" fill="#FFD275" style="--o-dur:2.1s;--o-del:0s"/>
+                    <circle class="tree-ornament" cx="126" cy="96" r="5" fill="#E11D48" style="--o-dur:2.6s;--o-del:-0.6s"/>
+                    <circle class="tree-ornament" cx="84" cy="134" r="6" fill="#71C3E5" style="--o-dur:2.3s;--o-del:-1.1s"/>
+                    <circle class="tree-ornament" cx="114" cy="128" r="5.5" fill="#EF7D00" style="--o-dur:1.9s;--o-del:-0.4s"/>
+                    <circle class="tree-ornament" cx="140" cy="144" r="6" fill="#FFD275" style="--o-dur:2.8s;--o-del:-1.5s"/>
+                    <circle class="tree-ornament" cx="72" cy="182" r="6.5" fill="#E11D48" style="--o-dur:2.2s;--o-del:-0.8s"/>
+                    <circle class="tree-ornament" cx="104" cy="176" r="6" fill="#71C3E5" style="--o-dur:2.5s;--o-del:-0.2s"/>
+                    <circle class="tree-ornament" cx="136" cy="186" r="6.5" fill="#EF7D00" style="--o-dur:2.0s;--o-del:-1.2s"/>
+                    <circle class="tree-ornament" cx="158" cy="204" r="5.5" fill="#FFD275" style="--o-dur:2.7s;--o-del:-0.5s"/>
+                    <circle class="tree-ornament" cx="88" cy="206" r="5.5" fill="#87BC37" style="--o-dur:2.4s;--o-del:-1.7s"/>
+                  </g>
+                  <!-- Glowing Top Bethlehem / Fiber Star -->
+                  <path class="tree-star" d="M110 8 L116 26 L134 32 L116 38 L110 56 L104 38 L86 32 L104 26 Z" fill="url(#starTopGrad)"/>
+                  <defs>
+                    <linearGradient id="treePineGrad" x1="110" y1="38" x2="110" y2="222">
+                      <stop offset="0%" stop-color="#14805A"/>
+                      <stop offset="55%" stop-color="#0B4F3A"/>
+                      <stop offset="100%" stop-color="#052E24"/>
+                    </linearGradient>
+                    <linearGradient id="starTopGrad" x1="86" y1="8" x2="134" y2="56">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="50%" stop-color="#FFD275"/>
+                      <stop offset="100%" stop-color="#EF7D00"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span id="fiber-tree-mode" class="fiber-tree-hint">✨ Baum antippen · R-KOM Festglanz</span>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                <a href="tel:+499416985545" class="btn btn--blue btn--sm">Kundenservice: 0941 6985-545</a>
-                <button type="button" class="btn btn--glass btn--sm" onclick="window.openRkomModal('Kostenlose Beratung')">Rückruf vereinbaren</button>
+
+              <div>
+                <div class="section__kicker" style="margin-bottom: 10px;">★ Telekommunikation mit Herz in Regensburg</div>
+                <h3 class="bento-card__title" style="font-size: 1.55rem; margin-bottom: 12px;">
+                  Kein anonymes Callcenter.<br />Echte Nachbarn in Ostbayern.
+                </h3>
+                <p class="bento-card__text" style="margin-bottom: 20px;">
+                  Als 100 % kommunales Tochterunternehmen der Stadt Regensburg verbinden wir seit
+                  1997 Menschen in unserer Heimat – persönlich vor Ort in der Kastenmaierstraße 1
+                  oder direkt am Telefon.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <a href="tel:+499416985545" class="btn btn--blue btn--sm">0941 6985-545</a>
+                  <button type="button" class="btn btn--glass btn--sm" onclick="window.openRkomModal('Kostenlose Beratung')">Rückruf anfragen</button>
+                </div>
               </div>
             </div>
           </article>
@@ -832,16 +928,8 @@
       <div class="footer__grid">
         <div>
           <a href="#top" class="brand">
-            <div class="brand__mark">
-              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <path d="M5 22V6h8.2c3.5 0 5.8 1.9 5.8 5 0 2.3-1.3 4-3.5 4.7L20.5 22h-4.3l-4.4-5.7H9V22H5zm4-9.1h3.9c1.4 0 2.2-.7 2.2-1.9s-.8-1.9-2.2-1.9H9v3.8z" fill="#FFFFFF"/>
-                <circle cx="22" cy="8" r="2.4" fill="#38BDF8"/>
-                <path d="M18 11.5c1.8-.4 3.2-1.6 3.8-3.3" stroke="#F7B955" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="brand__text">
-              <span class="brand__name">R-KOM<span>.</span></span>
-              <span class="brand__sub">Kommunikation einfach, immer</span>
+            <div class="brand__logo-wrap">
+              <img src="assets/images/rkom-logo-original.png" alt="R-KOM Logo" class="brand__logo-img" style="height: 30px;" />
             </div>
           </a>
           <p class="footer__about">

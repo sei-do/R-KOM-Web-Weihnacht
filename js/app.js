@@ -414,7 +414,7 @@
     initMobileDrawer();
     initAvailabilityChecker();
     initTariffs();
-    initAdventCalendar();
+    initFiberChristmasTree();
     initSimulator();
     initGreetingCardStudio();
     initOstbayernMap();
@@ -655,23 +655,27 @@
 
         return `
           <article class="tariff-card ${item.featured ? 'tariff-card--featured' : ''}" data-snow-surface data-snow-max="${item.featured ? 18 : 14}">
-            ${item.ribbon ? `<div class="tariff-card__ribbon">${item.ribbon}</div>` : ''}
-            <div class="tariff-card__name">${item.name}</div>
-            <div class="tariff-card__speed">${item.speed}<span>${item.unit}</span></div>
-            <div class="tariff-card__upload">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-              ${item.upload}
+            <div class="tariff-card__header">
+              ${item.ribbon ? `<div class="tariff-card__ribbon">${item.ribbon}</div>` : ''}
+              <div class="tariff-card__name">${item.name}</div>
+              <div class="tariff-card__speed">${item.speed}<span>${item.unit}</span></div>
+              <div class="tariff-card__upload">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                ${item.upload}
+              </div>
             </div>
-            <div class="tariff-card__price-box">
-              ${priceHtml}
-              <div class="tariff-card__regular">${showTvAddon ? item.regular + ' · inkl. TV-Paket' : item.regular}</div>
+            <div class="tariff-card__body">
+              <div class="tariff-card__price-box">
+                ${priceHtml}
+                <div class="tariff-card__regular">${showTvAddon ? item.regular + ' · inkl. TV-Paket' : item.regular}</div>
+              </div>
+              <ul class="tariff-card__features">
+                ${featuresList.map((f) => `<li>${checkIcon}<span>${f}</span></li>`).join('')}
+              </ul>
+              <button type="button" class="btn ${item.featured ? 'btn--primary' : 'btn--blue'}" data-select-tariff="${item.name}">
+                Weihnachts-Angebot sichern
+              </button>
             </div>
-            <ul class="tariff-card__features">
-              ${featuresList.map((f) => `<li>${checkIcon}<span>${f}</span></li>`).join('')}
-            </ul>
-            <button type="button" class="btn ${item.featured ? 'btn--primary' : 'btn--glass'}" data-select-tariff="${item.name}">
-              Weihnachts-Angebot sichern
-            </button>
           </article>
         `;
       }).join('');
@@ -827,133 +831,49 @@
   }
 
   /* ========================================================================
-     6. Interactive 24-Door R-KOM Glasfaser Advent Calendar
+     6. Interactive R-KOM Glasfaser-Christbaum Lighting Switcher
      ======================================================================== */
-  const ADVENT_DOORS = [
-    { day: 1, icon: '🎄', title: 'Willkommen im R-KOM Lichter-Dezember!', text: 'Starten Sie entspannt in den Advent: Unsere Glasfaser-Tarife bringen echtes Highspeed-Internet ab 24,95 €/Mt. in den ersten 12 Monaten nach Regensburg & Ostbayern.', action: 'Glasfaser 150' },
-    { day: 2, icon: '📡', title: '0 € Routermiete das ganze Jahr!', text: 'Bei R-KOM sparen Sie sich monatliche Router-Gebühren – eine leistungsstarke WLAN-FRITZ!Box ist direkt in Ihrem Glasfaser-Tarif enthalten.', action: 'Glasfaser 300' },
-    { day: 3, icon: '✨', title: 'Regensburg-Tipp: Christkindlmarkt am Neupfarrplatz', text: 'Einer der ältesten und schönsten Weihnachtsmärkte Bayerns – nach dem Glühwein wartet zuhause ruckelfreies 4K-Streaming über Glasfaser.', action: '' },
-    { day: 4, icon: '⚡', title: 'Lichtgeschwindigkeit heißt unter 5 ms Ping', text: 'Glasfaser leitet Daten per Lichtimpuls statt Kupferstrom – ideal für kristallklare Video-Calls mit weit entfernten Liebsten an Weihnachten.', action: 'Glasfaser 600' },
-    { day: 5, icon: '🔄', title: 'Kostenloser Wechselservice inklusive', text: 'Sie müssen sich um nichts kümmern: Unser Regensburger Team übernimmt Kündigung und kostenlose Rufnummernmitnahme für Sie.', action: 'Kostenlose Beratung' },
-    { day: 6, icon: '🎅', title: 'Nikolaus-Special: Romantischer Markt auf Schloss Thurn & Taxis', text: 'Im Fackelschein über den Schlossinnenhof schlendern – und im Stiefel steckt unser Weihnachts-Empfehlungstarif Glasfaser 300!', action: 'Glasfaser 300' },
-    { day: 7, icon: '🎓', title: 'Young-Vorteil für alle unter 28 Jahren', text: 'Studierende in Regensburg & Deggendorf surfen mit Young Glasfaser schon ab 19,95 €/Mt. in den ersten 12 Monaten – inklusive Gratis-FRITZ!Box!', action: 'Young Glasfaser 300' },
-    { day: 8, icon: '🌟', title: 'Heutiges Highlight (8. Dezember): Bis 2.000 Mbit/s FTTH!', text: 'Echte Glasfaser direkt bis in Ihre Wohnung – bereit für 4K-Weihnachtsfilme, Cloud-Gaming und ganze Großfamilien gleichzeitig. Heute den kostenlosen Verfügbarkeitscheck starten!', action: 'Glasfaser 1000' },
-    { day: 9, icon: '🏰', title: 'Lucrezia-Markt der Kunsthandwerker', text: 'Stöbern am Haidplatz und Kohlenmarkt in der Regensburger Altstadt – regional, handgemacht und voller Herz, genau wie der Service der R-KOM.', action: '' },
-    { day: 10, icon: '📺', title: 'R-KOM TV HD für alle Weihnachts-Klassiker', text: 'Ob „Drei Haselnüsse für Aschenbrödel“ oder Weihnachtskonzert: Über 100 Sender in brillantem HD lassen sich flexibel dazubuchen.', action: 'Glasfaser 300' },
-    { day: 11, icon: '🛡', title: 'Data Center Ostbayern: 100 % Heimat für Ihre Daten', text: 'Unser TÜV TRUST IT-zertifiziertes Rechenzentrum in Regensburg schützt Unternehmensdaten regional, DSGVO-konform und mit grüner Energie.', action: 'Business Symmetrisch 500' },
-    { day: 12, icon: '🌉', title: 'Winterspaziergang über die Steinerne Brücke', text: 'Wenn der Schnee auf den Brückenbögen glitzert und der Dom leuchtet: Teilen Sie Ihre schönsten Fotos dank bis zu 500 Mbit/s Upload in Sekunden!', action: '' },
-    { day: 13, icon: '📶', title: 'WLAN-Tipp: Mesh im ganzen Haus', text: 'Mit FRITZ!Mesh reicht das Weihnachtslied-Streaming bis in den letzten Winkel – vom Wohnzimmer bis in die Plätzchen-Backstube.', action: '' },
-    { day: 14, icon: '🏆', title: 'Ausgezeichnet: Best Business Award Gold', text: 'Nachhaltigkeit, regionale Verantwortung und wirtschaftliche Stärke – bestätigt durch Best Business Award Gold, EcoZert und CrefoZert.', action: '' },
-    { day: 15, icon: '💼', title: 'Symmetrische Business-Power für Ostbayern', text: 'Für Kanzleien, Praxen und Mittelstand: Gleiche Geschwindigkeit im Down- und Upload bis 1.000 Mbit/s mit fester IPv4-Adresse.', action: 'Business Symmetrisch 500' },
-    { day: 16, icon: '☕', title: 'Persönliche Beratung in der Kastenmaierstraße 1', text: 'Keine anonyme Hotline: Besuchen Sie unser Kundencenter in Regensburg (Mo–Fr 8–18 Uhr, Sa 9–14 Uhr) oder rufen Sie direkt unter 0941 6985-545 an.', action: 'Kostenlose Beratung' },
-    { day: 17, icon: '🎮', title: 'Kein Warten unter dem Christbaum', text: 'Ein 95-GB-Konsolenspiel lädt mit R-KOM Glasfaser 1000 in rund 12 Minuten statt über 4 Stunden per DSL.', action: 'Glasfaser 1000' },
-    { day: 18, icon: '🌍', title: 'Grüne Glasfaser spart Energie', text: 'Reine Glasfasernetze verbrauchen bis zu 60 % weniger Strom als alte Kupfernetze – gut für Ostbayern und für kommende Generationen.', action: '' },
-    { day: 19, icon: '🎁', title: '0 € Hausanschluss im Ausbaugebiet', text: 'Im Rahmen unserer Ausbauoffensive „Initiative Zukunft – Glasfaser Ostbayern“ bringen wir die Glasfaser bei 24-Monats-Vertrag kostenlos ins Haus.*', action: 'Glasfaser 300' },
-    { day: 20, icon: '❄', title: 'Schneesturm-Test: Eiskalt zuverlässig', text: 'Weil Glasfaser sicher unter der Erde liegt, stören weder Schnee, Eis noch Winterstürme Ihre Verbindung.', action: '' },
-    { day: 21, icon: '✉', title: 'Persönliche Regensburg-Grußkarte senden', text: 'Nutzen Sie gleich unten unser kostenloses Weihnachtsgruß-Studio und verschicken Sie festliche Grüße in Lichtgeschwindigkeit!', action: '' },
-    { day: 22, icon: '🚀', title: 'Zukunftssicher für 2027 und darüber hinaus', text: 'Während Kupfer am Limit ist, sind unsere Glasfasern schon heute bereit für Multi-Gigabit-Geschwindigkeiten.', action: 'Glasfaser 1000' },
-    { day: 23, icon: '🕯', title: 'Vorfreude in ganz Ostbayern', text: 'Von Regensburg über Straubing und Neutraubling bis Deggendorf, Schwandorf und Plattling: Wir verbinden die Region.', action: '' },
-    { day: 24, icon: '⭐', title: 'Frohe Weihnachten wünscht Ihre R-KOM!', text: 'Das gesamte Team der R-KOM in Regensburg wünscht Ihnen und Ihren Liebsten ein strahlendes, friedliches und wundervolles Weihnachtsfest!', action: 'Glasfaser 300' }
-  ];
+  function initFiberChristmasTree() {
+    const stage = document.getElementById('fiber-tree-stage');
+    const modeLabel = document.getElementById('fiber-tree-mode');
+    const ornamentsGroup = document.getElementById('tree-ornaments');
+    if (!stage || !ornamentsGroup) return;
 
-  function initAdventCalendar() {
-    const grid = document.getElementById('advent-grid');
-    const previewToggle = document.getElementById('advent-preview-toggle');
-    const statusText = document.getElementById('advent-status-text');
-    const revealCard = document.getElementById('advent-reveal-card');
-    const revealKicker = document.getElementById('advent-reveal-kicker');
-    const revealTitle = document.getElementById('advent-reveal-title');
-    const revealText = document.getElementById('advent-reveal-text');
-    const revealCta = document.getElementById('advent-reveal-cta');
-    if (!grid) return;
-
-    const now = new Date();
-    const currentDay = now.getMonth() === 11 ? Math.min(24, now.getDate()) : 8;
-    let previewAll = false;
-    const openedDays = new Set();
-
-    const updateStatus = () => {
-      if (!statusText) return;
-      statusText.innerHTML = previewAll
-        ? `<strong>Vorschau-Modus aktiv:</strong> Alle 24 Türchen können jetzt frei getestet werden!`
-        : `Heute ist der <strong>${currentDay}. Dezember</strong> – Türchen 1 bis ${currentDay} lassen sich öffnen!`;
-    };
-
-    const showDoorContent = (door, locked) => {
-      if (!revealCard) return;
-      if (locked) {
-        revealKicker.textContent = `❄ Türchen ${door.day} · Noch vereist`;
-        revealTitle.textContent = `Noch ein bisschen Geduld bis zum ${door.day}. Dezember!`;
-        revealText.textContent = `Dieses Türchen öffnet sich regulär am ${door.day}. Dezember. Tipp: Aktiviere oben rechts den „Vorschau“-Schalter, um schon jetzt alle 24 Überraschungen anzusehen!`;
-        revealCta.style.display = 'none';
-      } else {
-        revealKicker.textContent = `${door.icon} Türchen ${door.day} · R-KOM Adventskalender`;
-        revealTitle.textContent = door.title;
-        revealText.textContent = door.text;
-        if (door.action) {
-          revealCta.style.display = 'inline-flex';
-          revealCta.textContent = 'Weihnachts-Vorteil anfragen';
-          revealCta.onclick = () => window.openRkomModal && window.openRkomModal(door.action);
-        } else {
-          revealCta.style.display = 'none';
-        }
+    const TREE_MODES = [
+      {
+        label: '✨ Baum antippen · R-KOM Festglanz',
+        colors: ['#FFD275', '#E11D48', '#71C3E5', '#EF7D00', '#FFD275', '#E11D48', '#71C3E5', '#EF7D00', '#FFD275', '#87BC37']
+      },
+      {
+        label: '🎄 Klassisch Rot & Warmgold',
+        colors: ['#E11D48', '#FFD275', '#FB7185', '#FFF0D1', '#E11D48', '#FFD275', '#EF7D00', '#E11D48', '#FFF0D1', '#FFD275']
+      },
+      {
+        label: '❄ Ostbayern Eisblau & Silber',
+        colors: ['#71C3E5', '#FFFFFF', '#0477BC', '#CDEEFF', '#71C3E5', '#FFFFFF', '#279CE3', '#CDEEFF', '#FFFFFF', '#71C3E5']
       }
-      revealCard.classList.add('is-visible');
-      revealCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    ];
+
+    let idx = 0;
+    const ornaments = ornamentsGroup.querySelectorAll('.tree-ornament');
+
+    const cycle = () => {
+      idx = (idx + 1) % TREE_MODES.length;
+      const m = TREE_MODES[idx];
+      ornaments.forEach((o, i) => {
+        o.setAttribute('fill', m.colors[i % m.colors.length]);
+      });
+      if (modeLabel) modeLabel.textContent = m.label;
+      playWinterChime(idx === 1 ? 1046.5 : (idx === 2 ? 1318.5 : 880));
     };
 
-    const render = () => {
-      updateStatus();
-      grid.innerHTML = ADVENT_DOORS.map((door) => {
-        const isUnlocked = previewAll || door.day <= currentDay;
-        const isToday = !previewAll && door.day === currentDay;
-        const isOpened = openedDays.has(door.day);
-        const cls = [
-          'advent-door',
-          isOpened ? 'advent-door--opened' : (isToday ? 'advent-door--today' : (isUnlocked ? 'advent-door--unlocked' : 'advent-door--locked')),
-          (door.day === 6 || door.day === 24) ? 'advent-door--special' : ''
-        ].join(' ');
-
-        const tag = isOpened ? 'Geöffnet ✓' : (isToday ? '★ Heute' : (isUnlocked ? 'Öffnen' : `Ab ${door.day}.12.`));
-        const symbol = isOpened ? door.icon : (isUnlocked ? door.icon : '🔒');
-
-        return `
-          <button type="button" class="${cls}" data-advent-day="${door.day}" aria-label="Türchen ${door.day}">
-            <span class="advent-door__icon">${symbol}</span>
-            <span class="advent-door__num">${door.day}</span>
-            <span class="advent-door__tag">${tag}</span>
-          </button>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('[data-advent-day]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const day = parseInt(btn.getAttribute('data-advent-day'), 10);
-          const door = ADVENT_DOORS.find((d) => d.day === day);
-          if (!door) return;
-          const isUnlocked = previewAll || day <= currentDay;
-          if (isUnlocked) {
-            openedDays.add(day);
-            playWinterChime(day === 24 ? 1318.5 : 987.77);
-            render();
-            showDoorContent(door, false);
-          } else {
-            playWinterChime(523.25);
-            showDoorContent(door, true);
-          }
-        });
-      });
-    };
-
-    if (previewToggle) {
-      previewToggle.addEventListener('change', () => {
-        previewAll = previewToggle.checked;
-        playWinterChime(previewAll ? 1046.5 : 659.25);
-        render();
-      });
-    }
-
-    render();
+    stage.addEventListener('click', cycle);
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cycle();
+      }
+    });
   }
 
   /* ========================================================================
@@ -980,6 +900,14 @@
       drawCard();
     };
     bgImg.src = 'assets/images/regensburg-winter-hero.jpg';
+
+    const logoImg = new Image();
+    let logoReady = false;
+    logoImg.onload = () => {
+      logoReady = true;
+      drawCard();
+    };
+    logoImg.src = 'assets/images/rkom-logo-original.png';
 
     const THEMES = {
       midnight: {
@@ -1105,10 +1033,16 @@
       ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(fromInput.value.trim() || 'Herzliche Grüße aus Ostbayern', w / 2, h - 98);
 
-      // Footer Branding
-      ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
-      ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('R-KOM GmbH · Regensburg & Ostbayern · www.r-kom.de', w / 2, h - 56);
+      // Official R-KOM Logo & Footer Branding
+      if (logoReady) {
+        const lh = 26;
+        const lw = (logoImg.width / Math.max(1, logoImg.height)) * lh;
+        ctx.drawImage(logoImg, w / 2 - lw / 2, h - 78, lw, lh);
+      } else {
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.85)';
+        ctx.font = '700 18px "Roboto", sans-serif';
+        ctx.fillText('R,KOM · Regensburg & Ostbayern · www.r-kom.de', w / 2, h - 56);
+      }
     };
 
     [toInput, msgInput, fromInput].forEach((el) => el.addEventListener('input', drawCard));

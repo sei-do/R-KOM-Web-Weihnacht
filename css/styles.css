@@ -5,35 +5,41 @@
    ========================================================================== */
 
 :root {
-  /* R-KOM Core CI Palette (Winter Night Edition) */
-  --rkom-blue: #0066b3;
-  --rkom-blue-bright: #0095ff;
-  --rkom-cyan: #38bdf8;
-  --rkom-ice: #bae6fd;
+  /* Official R-KOM Corporate Identity Palette (from www.r-kom.de main.css) */
+  --rkom-blue: #0477bc;
+  --rkom-blue-bright: #279ce3;
+  --rkom-cyan: #69c0e4;
+  --rkom-sky: #71c3e5;
+  --rkom-ice: #cdeeff;
+  --rkom-gradient: linear-gradient(135deg, #0477bc 0%, #69c0e4 100%);
+  --rkom-shop-header: linear-gradient(90deg, #0477bc 0%, #69c0e4 100%);
   --rkom-orange: #ef7d00;
-  --rkom-gold: #f7b955;
-  --rkom-champagne: #ffe8b3;
-  --rkom-crimson: #d92b4b;
-  --rkom-pine: #0f766e;
+  --rkom-orange-hover: #ffbf57;
+  --rkom-gold: #ffd275;
+  --rkom-champagne: #fff0d1;
+  --rkom-green: #87bc37;
+  --rkom-crimson: #c81e3a;
+  --rkom-crimson-bright: #e11d48;
+  --rkom-pine: #0f6b4e;
 
-  /* Deep Winter Sky Surfaces */
-  --bg-void: #030814;
-  --bg-midnight: #061226;
-  --bg-deep: #091b38;
-  --bg-card: rgba(10, 26, 54, 0.58);
-  --bg-card-hover: rgba(14, 36, 72, 0.76);
-  --bg-glass: rgba(7, 19, 41, 0.68);
-  --border-frost: rgba(186, 230, 253, 0.14);
-  --border-frost-strong: rgba(186, 230, 253, 0.28);
-  --border-gold: rgba(247, 185, 85, 0.38);
+  /* R-KOM Winter Night Surfaces (Richer R-KOM Sapphire Blue instead of generic black) */
+  --bg-void: #031224;
+  --bg-midnight: #041d38;
+  --bg-deep: #062b52;
+  --bg-card: rgba(6, 36, 68, 0.66);
+  --bg-card-hover: rgba(8, 50, 92, 0.82);
+  --bg-glass: rgba(4, 29, 56, 0.78);
+  --border-frost: rgba(113, 195, 229, 0.22);
+  --border-frost-strong: rgba(113, 195, 229, 0.42);
+  --border-gold: rgba(239, 125, 0, 0.52);
 
-  /* Typography */
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #8fa6c8;
+  /* Typography (R-KOM Roboto + Modern Display + Festive Serif) */
+  --text-primary: #ffffff;
+  --text-secondary: #dbeafe;
+  --text-muted: #9bc4e2;
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Roboto', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Roboto', sans-serif;
   --font-festive: 'Fraunces', Georgia, serif;
 
   /* Radii & Shadows */
@@ -70,10 +76,11 @@ html {
 
 body {
   background:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(0, 118, 214, 0.32), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 85% 18%, rgba(239, 125, 0, 0.12), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 12% 48%, rgba(56, 189, 248, 0.1), transparent 60%),
-    linear-gradient(180deg, #030814 0%, #051126 36%, #071936 68%, #040c1d 100%);
+    radial-gradient(ellipse 95% 58% at 50% -8%, rgba(4, 119, 188, 0.55), transparent 66%),
+    radial-gradient(ellipse 65% 48% at 88% 14%, rgba(239, 125, 0, 0.2), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 10% 42%, rgba(105, 192, 228, 0.18), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 85% 68%, rgba(200, 30, 58, 0.16), transparent 62%),
+    linear-gradient(180deg, #031529 0%, #042548 34%, #05315c 64%, #031932 100%);
   min-height: 100vh;
   line-height: 1.6;
   overflow-x: hidden;
@@ -250,16 +257,17 @@ main, header, footer {
   right: 0;
   height: var(--nav-height);
   z-index: 50;
-  transition: background 0.35s var(--ease-out), border-color 0.35s var(--ease-out), backdrop-filter 0.35s var(--ease-out);
-  border-bottom: 1px solid transparent;
+  background: linear-gradient(90deg, rgba(4, 62, 108, 0.72) 0%, rgba(4, 119, 188, 0.56) 50%, rgba(4, 62, 108, 0.72) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(113, 195, 229, 0.28);
+  transition: background 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
 }
 
 .navbar.is-scrolled {
-  background: rgba(4, 11, 26, 0.82);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border-bottom-color: var(--border-frost);
-  box-shadow: 0 12px 40px rgba(0, 5, 18, 0.45);
+  background: linear-gradient(90deg, rgba(3, 38, 72, 0.94) 0%, rgba(4, 92, 148, 0.9) 50%, rgba(3, 38, 72, 0.94) 100%);
+  border-bottom-color: rgba(113, 195, 229, 0.42);
+  box-shadow: 0 12px 40px rgba(0, 12, 30, 0.55);
 }
 
 .navbar__inner {
@@ -270,40 +278,42 @@ main, header, footer {
   gap: 24px;
 }
 
-/* R-KOM Festive Brand Logo */
+/* Official Original R-KOM Brand Logo with Festive Santa Hat */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 14px;
   text-decoration: none;
   color: var(--text-primary);
   position: relative;
 }
 
-.brand__mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, var(--rkom-blue) 0%, #00417a 55%, #002952 100%);
-  border: 1px solid rgba(125, 211, 252, 0.35);
-  display: grid;
-  place-items: center;
+.brand__logo-wrap {
   position: relative;
-  box-shadow: 0 8px 24px rgba(0, 102, 179, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: transform 0.35s var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 2px 2px;
 }
 
-.brand:hover .brand__mark {
-  transform: translateY(-2px) rotate(-3deg);
+.brand__logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 3px 12px rgba(0, 18, 42, 0.45));
+  transition: transform 0.3s var(--ease-out);
+}
+
+.brand:hover .brand__logo-img {
+  transform: translateY(-1px);
 }
 
 .brand__hat {
   position: absolute;
-  top: -13px;
-  left: -5px;
+  top: -12px;
+  left: -8px;
   width: 34px;
   height: 22px;
-  transform: rotate(-14deg);
+  transform: rotate(-16deg);
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 6, 18, 0.55));
   transition: transform 0.35s var(--ease-out);
@@ -311,19 +321,47 @@ main, header, footer {
 }
 
 .brand:hover .brand__hat {
-  transform: rotate(-6deg) translateY(-2px);
+  transform: rotate(-7deg) translateY(-2px);
 }
 
 .brand__star {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 16px;
-  height: 16px;
+  top: -4px;
+  right: -12px;
+  width: 14px;
+  height: 14px;
   color: var(--rkom-gold);
-  filter: drop-shadow(0 0 8px rgba(247, 185, 85, 0.95));
-  animation: starPulse 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 210, 117, 0.95));
+  animation: starPulse 2.6s ease-in-out infinite;
   z-index: 4;
+}
+
+.brand__divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.brand__edition {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand__edition-top {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--rkom-champagne);
+  white-space: nowrap;
+}
+
+.brand__edition-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--rkom-ice);
+  white-space: nowrap;
 }
 
 @keyframes starPulse {
@@ -447,20 +485,22 @@ main, header, footer {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, var(--rkom-orange) 0%, #f59e0b 55%, var(--rkom-gold) 100%);
-  color: #06101f;
-  box-shadow: 0 10px 30px rgba(239, 125, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, #ef7d00 0%, #f59414 60%, #ffbf57 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(74, 30, 0, 0.35);
+  box-shadow: 0 10px 30px rgba(239, 125, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 .btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 38px rgba(239, 125, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  background: linear-gradient(135deg, #f58a0c 0%, #ffaa2b 60%, #ffd275 100%);
+  box-shadow: 0 16px 38px rgba(239, 125, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .btn--blue {
-  background: linear-gradient(135deg, var(--rkom-blue) 0%, var(--rkom-blue-bright) 100%);
+  background: var(--rkom-gradient);
   color: #ffffff;
-  box-shadow: 0 10px 28px rgba(0, 120, 215, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 28px rgba(4, 119, 188, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .btn--blue:hover {
@@ -1042,7 +1082,8 @@ main, header, footer {
   background: var(--bg-card);
   border: 1px solid var(--border-frost);
   border-radius: var(--radius-lg);
-  padding: 32px 24px 28px;
+  padding: 0;
+  overflow: hidden;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: var(--shadow-card);
@@ -1050,6 +1091,24 @@ main, header, footer {
   flex-direction: column;
   position: relative;
   transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tariff-card__header {
+  background: var(--rkom-shop-header);
+  padding: 22px 22px 18px;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.tariff-card--featured .tariff-card__header {
+  background: linear-gradient(120deg, #b91c38 0%, #ef7d00 58%, #ffbf57 100%);
+}
+
+.tariff-card__body {
+  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .tariff-card:hover {
@@ -1086,38 +1145,39 @@ main, header, footer {
 }
 
 .tariff-card__name {
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--rkom-cyan);
-  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 6px;
 }
 
 .tariff-card--featured .tariff-card__name {
-  color: var(--rkom-gold);
+  color: #fff6e0;
 }
 
 .tariff-card__speed {
   font-family: var(--font-display);
-  font-size: 2.55rem;
+  font-size: 2.5rem;
   font-weight: 800;
   line-height: 1;
   color: #ffffff;
   margin-bottom: 6px;
+  text-shadow: 0 2px 10px rgba(0, 20, 48, 0.25);
 }
 
 .tariff-card__speed span {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.86);
   margin-left: 3px;
 }
 
 .tariff-card__upload {
-  font-size: 0.84rem;
-  color: var(--rkom-ice);
-  margin-bottom: 22px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2122,30 +2182,188 @@ main, header, footer {
 
 /* Festive Crimson Gift Bow Accent on Recommended Tariff Card */
 .tariff-card--featured {
-  background: linear-gradient(180deg, rgba(200, 30, 58, 0.22) 0%, rgba(0, 102, 179, 0.24) 44%, rgba(10, 26, 54, 0.84) 100%);
-  border-color: rgba(247, 185, 85, 0.56);
-  box-shadow: 0 28px 70px -15px rgba(0, 10, 32, 0.85), 0 0 48px rgba(200, 30, 58, 0.2), 0 0 36px rgba(239, 125, 0, 0.16);
-}
-
-.tariff-card--featured::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 26px;
-  width: 26px;
-  height: 44px;
-  background: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-  border-left: 1px solid rgba(255, 232, 179, 0.45);
-  border-right: 1px solid rgba(255, 232, 179, 0.45);
-  box-shadow: 0 8px 18px rgba(200, 30, 58, 0.45);
-  pointer-events: none;
+  background: linear-gradient(180deg, rgba(185, 28, 56, 0.2) 0%, rgba(4, 119, 188, 0.24) 44%, rgba(5, 28, 54, 0.9) 100%);
+  border-color: rgba(239, 125, 0, 0.72);
+  box-shadow: 0 28px 70px -15px rgba(0, 12, 32, 0.85), 0 0 48px rgba(239, 125, 0, 0.24), 0 0 36px rgba(200, 30, 58, 0.2);
 }
 
 .tariff-card--featured .tariff-card__ribbon {
-  background: linear-gradient(135deg, #c81e3a 0%, #ef4444 48%, #f7b955 100%);
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 240, 209, 0.55);
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.tariff-card__header .tariff-card__ribbon {
+  margin-bottom: 10px;
+}
+
+.tariff-card__price-box {
+  padding: 0 0 16px;
+  border-top: none;
+  border-bottom: 1px solid rgba(113, 195, 229, 0.18);
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   Festive Pine Boughs, Hanging Christmas Baubles & Ornamental Dividers
+   ========================================================================== */
+
+.pine-garland {
+  position: absolute;
+  top: 76px;
+  width: 310px;
+  max-width: 34vw;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0.94;
+  filter: drop-shadow(0 12px 26px rgba(0, 8, 22, 0.6));
+}
+
+.pine-garland--left {
+  left: -8px;
+}
+
+.pine-garland--right {
+  right: -8px;
+  transform: scaleX(-1);
+}
+
+.bauble-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: baubleSwing var(--swing-dur, 4.4s) ease-in-out infinite alternate;
+  animation-delay: var(--swing-delay, 0s);
+}
+
+@keyframes baubleSwing {
+  0% { transform: rotate(-4.5deg); }
+  100% { transform: rotate(4.5deg); }
+}
+
+.festive-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 auto;
+  max-width: 520px;
+  padding: 4px 24px;
+  opacity: 0.85;
+}
+
+.festive-divider::before,
+.festive-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(113, 195, 229, 0.45), rgba(239, 125, 0, 0.65), transparent);
+}
+
+.festive-divider__glyph {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rkom-gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 14px rgba(239, 125, 0, 0.6);
+}
+
+/* ==========================================================================
+   Interactive Glowing R-KOM Fiber Christmas Tree Card
+   ========================================================================== */
+
+.fiber-tree-card {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 20px;
+  align-items: center;
+  padding: 28px;
+  height: 100%;
+  background:
+    radial-gradient(circle at 26% 48%, rgba(4, 119, 188, 0.36), transparent 56%),
+    radial-gradient(circle at 80% 18%, rgba(239, 125, 0, 0.22), transparent 52%),
+    radial-gradient(circle at 22% 85%, rgba(200, 30, 58, 0.2), transparent 55%),
+    rgba(5, 28, 54, 0.82);
+}
+
+.fiber-tree-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fiber-tree-svg {
+  width: 100%;
+  max-width: 225px;
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(4, 119, 188, 0.48));
+  transition: transform 0.35s var(--ease-out);
+}
+
+.fiber-tree-stage:hover .fiber-tree-svg {
+  transform: scale(1.04);
+}
+
+.tree-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starPulse 2.4s ease-in-out infinite;
+}
+
+.tree-garland {
+  stroke-dasharray: 8 6;
+  animation: fiberFlow 3s linear infinite;
+}
+
+.tree-ornament {
+  animation: bulbTwinkle var(--o-dur, 2.4s) ease-in-out infinite alternate;
+  animation-delay: var(--o-del, 0s);
+}
+
+.fiber-tree-hint {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--rkom-champagne);
+  background: rgba(4, 29, 56, 0.78);
+  border: 1px solid rgba(239, 125, 0, 0.42);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 820px) {
+  .pine-garland {
+    width: 118px;
+    top: 66px;
+    opacity: 0.88;
+  }
+  .hero {
+    padding-top: calc(var(--nav-height) + 64px);
+  }
+  .fiber-tree-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 24px 18px;
+  }
+  .brand__divider,
+  .brand__edition {
+    display: none;
+  }
+  .brand__logo-img {
+    height: 24px;
+  }
+  .brand__hat {
+    width: 28px;
+    height: 18px;
+    top: -10px;
+    left: -6px;
+  }
 }
 
 /* ==========================================================================
