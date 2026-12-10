@@ -1,4 +1,4 @@
-# R-KOM Web-Weichnacht 🎄❄️
+# R-KOM Web-Weihnacht 🎄❄️
 
 Eine moderne, festliche Weihnachts-Website für **R-KOM (Regensburger Telekommunikationsgesellschaft mbH)** – gestaltet im originalen **R-KOM Corporate Design** (`#0477BC`, `#69C0E4`, `#EF7D00`, original `R,KOM`-Logo & Shop-Card-Header) kombiniert mit edler Winternacht-Ästhetik, Tannenzweig-Girlanden, Christbaumkugeln und einer Echtzeit-Schnee-Physik-Engine.
 
